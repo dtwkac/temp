@@ -18,7 +18,6 @@ jobs:
           lsb_release -a
 
           sudo apt-get update && \
-          sudo apt-get upgrade -y && \
           mkdir "$HOME/projects" && \
           cd "$HOME/projects" && \
           printf '%b\n' '\033[32m------------------------------ build gcc ------------------------------\033[0m' && \
