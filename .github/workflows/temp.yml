@@ -19,27 +19,27 @@ jobs:
 
           sudo apt-get update && \
           mkdir "$HOME/projects" && \
-          cd "$HOME/projects" && \
-          printf '%b\n' '\033[32m------------------------------ build gcc ------------------------------\033[0m' && \
-          sudo apt-get install -y git g++ libmpc-dev make flex && \
-          git clone https://github.com/gcc-mirror/gcc.git && \
-          cd gcc && \
-          mkdir build && \
-          cd build && \
-          ../configure --disable-multilib && \
-          make -j$(nproc) && \
-          printf '%b\n' "\033[32m$HOME/projects/gcc/build/gcc/xg++ --version:\033[0m" && \
-          "$HOME/projects/gcc/build/gcc/xg++" --version && \
-          printf '%b\n' '#include <bits/stdc++.h>\nint main() {\n    std::cout << "Hello World!" << std::endl;\n    return 0;\n}' > "$HOME/projects/main.cpp" && \
-          "$HOME/projects/gcc/build/gcc/xg++" \
-            -B"$HOME/projects/gcc/build/gcc" \
-            -I"$HOME/projects/gcc/build/x86_64-pc-linux-gnu/libstdc++-v3/include" \
-            -I"$HOME/projects/gcc/build/x86_64-pc-linux-gnu/libstdc++-v3/include/x86_64-pc-linux-gnu" \
-            -I"$HOME/projects/gcc/libstdc++-v3/libsupc++" \
-            -L"$HOME/projects/gcc/build/x86_64-pc-linux-gnu/libstdc++-v3/src/.libs" \
-            -o "$HOME/projects/a.out" \
-            "$HOME/projects/main.cpp" && \
-          "$HOME/projects/a.out" && \
+          # cd "$HOME/projects" && \
+          # printf '%b\n' '\033[32m------------------------------ build gcc ------------------------------\033[0m' && \
+          # sudo apt-get install -y git g++ libmpc-dev make flex && \
+          # git clone https://github.com/gcc-mirror/gcc.git && \
+          # cd gcc && \
+          # mkdir build && \
+          # cd build && \
+          # ../configure --disable-multilib && \
+          # make -j$(nproc) && \
+          # printf '%b\n' "\033[32m$HOME/projects/gcc/build/gcc/xg++ --version:\033[0m" && \
+          # "$HOME/projects/gcc/build/gcc/xg++" --version && \
+          # printf '%b\n' '#include <bits/stdc++.h>\nint main() {\n    std::cout << "Hello World!" << std::endl;\n    return 0;\n}' > "$HOME/projects/main.cpp" && \
+          # "$HOME/projects/gcc/build/gcc/xg++" \
+          #   -B"$HOME/projects/gcc/build/gcc" \
+          #   -I"$HOME/projects/gcc/build/x86_64-pc-linux-gnu/libstdc++-v3/include" \
+          #   -I"$HOME/projects/gcc/build/x86_64-pc-linux-gnu/libstdc++-v3/include/x86_64-pc-linux-gnu" \
+          #   -I"$HOME/projects/gcc/libstdc++-v3/libsupc++" \
+          #   -L"$HOME/projects/gcc/build/x86_64-pc-linux-gnu/libstdc++-v3/src/.libs" \
+          #   -o "$HOME/projects/a.out" \
+          #   "$HOME/projects/main.cpp" && \
+          # "$HOME/projects/a.out" && \
           cd "$HOME/projects" && \
           printf '%b\n' '\033[32m------------------------------ build clang ------------------------------\033[0m' && \
           sudo apt-get install -y git g++ cmake ninja-build python3 && \
